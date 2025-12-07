@@ -1,0 +1,12 @@
+.modal--open {
+  --kf-slide-y-from: 24px;
+  --kf-slide-opacity-from: 0;
+  --kf-zoom-from: 0.96;
+
+  animation:
+    kf-fade-in var(--kf-duration-normal) var(--kf-ease-out-soft),
+    kf-slide-in var(--kf-duration-normal) var(--kf-ease-out-soft),
+    kf-zoom var(--kf-duration-normal) var(--kf-ease-out-soft);
+
+  animation-composition: add; // suma transformaciones en vez de pisarlas
+}

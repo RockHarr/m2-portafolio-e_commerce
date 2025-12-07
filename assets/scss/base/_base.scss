@@ -1,0 +1,9 @@
+main {
+  @include container;
+  padding-block-end: 3rem;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}

@@ -1,0 +1,17 @@
+@import "abstracts/variables";
+@import "abstracts/mixins";
+@import "abstracts/tokens-animations";
+
+@import "base/reset";
+@import "base/typography";
+@import "base/base";
+
+@import "layout/header";
+@import "layout/sections";
+@import "layout/grid"; // 👈 aquí
+@import "layout/footer";
+
+@import "components/buttons";
+@import "components/cards";
+@import "components/forms";
+@import "components/feedback"; // cuando lo creemos

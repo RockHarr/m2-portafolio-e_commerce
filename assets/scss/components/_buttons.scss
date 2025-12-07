@@ -1,0 +1,30 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: $radius-pill;
+  font-size: 0.9rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.btn--primary {
+  background-color: $color-primary;
+  color: #020617;
+  border-color: $color-primary;
+
+  &:hover {
+    background-color: $color-primary-soft;
+  }
+}
+
+.btn--cta {
+  --kf-fade-in-from: 0;
+  --kf-fade-in-to: 1;
+  animation: kf-fade-in var(--kf-duration-normal) var(--kf-ease-out-soft);
+}

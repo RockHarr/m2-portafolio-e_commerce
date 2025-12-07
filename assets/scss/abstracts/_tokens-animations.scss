@@ -1,0 +1,105 @@
+// ============================================
+// Animation Tokens – RCSpark
+// Estándar de animaciones para todo el proyecto
+// ============================================
+
+// Duraciones base
+:root {
+  --kf-duration-fast: 140ms;
+  --kf-duration-normal: 220ms;
+  --kf-duration-slow: 360ms;
+
+  --kf-ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --kf-ease-in-out-soft: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+// --------------------------------------------
+// Fade in
+// --------------------------------------------
+@keyframes kf-fade-in {
+  from {
+    opacity: var(--kf-fade-in-from, 0);
+  }
+
+  to {
+    opacity: var(--kf-fade-in-to, 1);
+  }
+}
+
+// --------------------------------------------
+// Slide in (se controla con X/Y)
+// --------------------------------------------
+@keyframes kf-slide-in {
+  from {
+    transform: translate3d(var(--kf-slide-x-from, 0),
+        var(--kf-slide-y-from, 12px),
+        0);
+    opacity: var(--kf-slide-opacity-from, 0);
+  }
+
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+// --------------------------------------------
+// Zoom (escala suave, ideal para modales/cards)
+// --------------------------------------------
+@keyframes kf-zoom {
+  from {
+    transform: scale(var(--kf-zoom-from, 0.96));
+  }
+
+  to {
+    transform: scale(var(--kf-zoom-to, 1));
+  }
+}
+
+// --------------------------------------------
+// Spin (carga, iconos de estado)
+// --------------------------------------------
+@keyframes kf-spin {
+  from {
+    transform: rotate(var(--kf-spin-from, 0deg));
+  }
+
+  to {
+    transform: rotate(var(--kf-spin-to, 360deg));
+  }
+}
+
+// --------------------------------------------
+// Pulse (notificaciones, pequeños énfasis)
+// --------------------------------------------
+@keyframes kf-pulse {
+  0% {
+    transform: scale(var(--kf-pulse-from, 1));
+  }
+
+  50% {
+    transform: scale(var(--kf-pulse-mid, 1.06));
+  }
+
+  100% {
+    transform: scale(var(--kf-pulse-to, 1));
+  }
+}
+
+// --------------------------------------------
+// Accesibilidad – reducir movimiento
+// --------------------------------------------
+
+// Para elementos decorativos que NO son críticos
+// agrega la clase .anim--decorative junto con animation: ...
+.anim--decorative {
+  animation-duration: var(--kf-duration-normal);
+  animation-timing-function: var(--kf-ease-out-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim--decorative {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

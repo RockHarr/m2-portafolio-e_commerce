@@ -1,0 +1,20 @@
+.feedback {
+    font-size: 0.85rem;
+    margin-top: 0.35rem;
+}
+
+.feedback--info {
+    color: $color-text-muted;
+}
+
+.feedback--success {
+    color: #4ade80; // verde suave
+}
+
+.feedback--warning {
+    color: #facc15; // amarillo suave
+}
+
+.feedback--error {
+    color: $color-danger;
+}

@@ -1,0 +1,36 @@
+// ============================================
+// Layout grid helpers – RCSpark
+// Utilidades genéricas de layout
+// ============================================
+
+.layout-container {
+    @include container;
+}
+
+// Pila vertical con espacio consistente entre bloques
+.layout-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+// Dos columnas en pantallas medianas+ (ej. texto + imagen)
+.layout-two-columns {
+    display: grid;
+    gap: 1.5rem;
+
+    @media (min-width: 768px) {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        align-items: center;
+    }
+}
+
+// Variante para dividir en 3 columnas en desktop
+.layout-three-columns {
+    display: grid;
+    gap: 1.5rem;
+
+    @media (min-width: 768px) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}

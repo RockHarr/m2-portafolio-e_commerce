@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frontend Shop 7D – Portafolio</title>
+
+  <!-- CSS compilado desde Sass -->
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+  <!--
+    Proyecto: E-commerce Frontend – Módulo 2
+    Autor: Rockwell Harrison
+    Notas:
+    - HTML semántico
+    - BEM en clases CSS
+    - Sass patrón 7-1
+    - “Microfrontend mental”: cada sección se podría tratar como módulo
+  -->
+
+  <!-- HEADER / SHELL -->
+  <header class="site-header">
+    <nav class="nav" aria-label="Navegación principal">
+      <a href="#inicio" class="nav__brand">
+        Frontend<span class="nav__brand-highlight">Shop</span> 7D
+      </a>
+
+      <ul class="nav__menu">
+        <li><a class="nav__link nav__link--active" href="#inicio">Inicio</a></li>
+        <li><a class="nav__link" href="#catalogo">Catálogo</a></li>
+        <li><a class="nav__link" href="#como-funciona">Cómo funciona</a></li>
+        <li><a class="nav__link" href="#contacto">Contacto</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <!-- Botón para búsqueda por voz (se implementará más adelante) -->
+        <button class="nav__icon-button" type="button" aria-label="Búsqueda por voz" data-js="voice-btn">
+          🎙️
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main id="inicio">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title" data-js="hero">
+      <div class="hero__content">
+        <p class="hero__eyebrow">Proyecto portafolio · Módulo 2</p>
+        <h1 class="hero__title" id="hero-title">
+          Una tienda ficticia para practicar frontend real
+        </h1>
+        <p class="hero__subtitle">
+          Este e-commerce no vende nada todavía, pero me ayuda a aplicar HTML
+          semántico, Sass, BEM, JavaScript y buenas prácticas que veremos en clase.
+        </p>
+
+        <div class="hero__actions">
+          <button class="btn btn--primary" type="button" data-js="ver-catalogo">
+            Ver catálogo
+          </button>
+          <button class="btn btn--secondary" type="button" data-js="ver-como-funciona">
+            Cómo funciona este proyecto
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section class="section" id="catalogo" aria-labelledby="catalogo-title" data-js="catalogo">
+      <header class="section__header">
+        <h2 class="section__title" id="catalogo-title">Catálogo de productos ficticios</h2>
+        <p class="section__subtitle">
+          Aquí muestro algunos “productos” pensados solo para practicar maquetación,
+          cards y posibles filtros. Más adelante puedo conectarlo a datos reales o APIs.
+        </p>
+      </header>
+
+      <!-- Filtros simples (más adelante se conectan con JS) -->
+      <div class="catalog-filters">
+        <label class="catalog-filters__label" for="filtro-tipo">
+          Filtrar por tipo
+        </label>
+        <select class="catalog-filters__select" id="filtro-tipo">
+          <option value="todos">Todos</option>
+          <option value="ux">UX / UI</option>
+          <option value="dev">Desarrollo</option>
+          <option value="legal">Legal / Normativa</option>
+        </select>
+      </div>
+
+      <!-- GRID DE CARDS -->
+      <div class="cards-grid">
+        <article class="card" data-product-type="ux">
+          <p class="card__eyebrow">Destacado</p>
+          <h3 class="card__title">Kit de wireframes para tiendas online</h3>
+          <p class="card__description">
+            Un set de pantallas base para e-commerce pensado para practicar
+            layouts, jerarquía visual y componentes reutilizables.
+          </p>
+          <div class="card__meta">
+            <span class="card__tag">UX / UI</span>
+            <span class="card__tag">Plantilla</span>
+          </div>
+        </article>
+
+        <article class="card" data-product-type="dev">
+          <p class="card__eyebrow">Frontend</p>
+          <h3 class="card__title">Starter kit HTML + Sass 7-1</h3>
+          <p class="card__description">
+            Estructura básica con HTML semántico, Sass organizado y un
+            <code>main.js</code> listo para ir sumando módulos.
+          </p>
+          <div class="card__meta">
+            <span class="card__tag">Desarrollo</span>
+            <span class="card__tag">Sass</span>
+          </div>
+
+          <!-- Aquí metemos el botón de acción -->
+          <div class="card__actions">
+            <button class="btn btn--primary btn--cta" type="button">
+              Agregar al carrito
+            </button>
+          </div>
+        </article>
+
+
+        <article class="card" data-product-type="legal">
+          <p class="card__eyebrow">Normativa</p>
+          <h3 class="card__title">Guía ficticia de términos legales en e-commerce</h3>
+          <p class="card__description">
+            Texto ficticio para practicar tipografía y maquetación de contenido
+            relacionado con términos y condiciones.
+          </p>
+          <div class="card__meta">
+            <span class="card__tag">Legal</span>
+            <span class="card__tag">Contenido</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA -->
+    <section class="section" id="como-funciona" aria-labelledby="como-funciona-title">
+      <header class="section__header">
+        <h2 class="section__title" id="como-funciona-title">Cómo está construido este proyecto</h2>
+        <p class="section__subtitle">
+          Esta parte explica, en pocas líneas, cómo se organizan los archivos,
+          qué tecnologías se usan y qué espera el profesor que apliquemos.
+        </p>
+      </header>
+
+      <ol class="steps">
+        <li class="steps__item">
+          <h3 class="steps__title">1. Estructura semántica</h3>
+          <p class="steps__description">
+            Uso de <code>header</code>, <code>main</code>, <code>section</code>,
+            <code>footer</code> y clases BEM para que el código sea legible y fácil de extender.
+          </p>
+        </li>
+        <li class="steps__item">
+          <h3 class="steps__title">2. Sass con patrón 7-1</h3>
+          <p class="steps__description">
+            Los estilos se dividen en parciales: <code>abstracts</code>,
+            <code>base</code>, <code>layout</code> y <code>components</code>,
+            todos importados desde <code>main.scss</code>.
+          </p>
+        </li>
+        <li class="steps__item">
+          <h3 class="steps__title">3. JavaScript modular</h3>
+          <p class="steps__description">
+            <code>main.js</code> se encarga de inicializar funciones de cada
+            sección (hero, catálogo, contacto) y de mantener el año del footer actualizado.
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="section section--contacto" id="contacto" aria-labelledby="contacto-title">
+      <header class="section__header">
+        <h2 class="section__title" id="contacto-title">Contacto / Suscripción</h2>
+        <p class="section__subtitle">
+          Este formulario sirve para practicar validaciones básicas en frontend
+          y el componente <code>.input-group</code> con estados de error.
+        </p>
+      </header>
+
+      <form class="contact-form" data-js="contact-form" novalidate>
+        <div class="input-group">
+          <label class="input-group__label" for="nombre">Nombre</label>
+          <input class="input-group__input" type="text" id="nombre" name="nombre" autocomplete="name" required>
+          <p class="input-group__help">Escribe tu nombre o apodo.</p>
+        </div>
+
+        <div class="input-group">
+          <label class="input-group__label" for="email">Correo electrónico</label>
+          <input class="input-group__input" type="email" id="email" name="email" autocomplete="email" required>
+          <p class="input-group__help">No se enviará nada real, es solo para practicar.</p>
+        </div>
+
+        <div class="input-group">
+          <label class="input-group__label" for="mensaje">Mensaje</label>
+          <textarea class="input-group__textarea" id="mensaje" name="mensaje" rows="4" required></textarea>
+          <p class="input-group__help">Cuéntame qué te gustaría mejorar de esta interfaz.</p>
+        </div>
+
+        <button class="btn btn--primary" type="submit">
+          Enviar (simulado)
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>
+        © <span id="current-year"></span> Frontend Shop 7D – Proyecto de portafolio.
+      </p>
+      <p>
+        Código fuente en GitHub (pronto) · Hecho como parte del curso de Frontend.
+      </p>
+    </div>
+  </footer>
+
+  <!-- JS principal -->
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>
