@@ -1,0 +1,66 @@
+.catalog-controls {
+    margin-bottom: 3rem;
+    background-color: color-mix(in srgb, $color-surface, transparent 50%);
+    border: 1px solid color-mix(in srgb, $color-primary, transparent 90%);
+    border-radius: $radius-lg;
+    padding: 1.5rem;
+}
+
+.catalog-filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+
+    &__select {
+        width: 100%;
+        background-color: $color-bg;
+        border: 1px solid color-mix(in srgb, $color-text-muted, transparent 70%);
+        color: $color-text-main;
+        padding: 0.6rem;
+        border-radius: $radius-sm;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: border-color var(--kf-duration-fast);
+
+        &:focus {
+            outline: none;
+            border-color: $color-primary;
+            box-shadow: 0 0 0 2px color-mix(in srgb, $color-primary, transparent 80%);
+        }
+    }
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    &__label {
+        font-size: 0.8rem;
+        color: $color-text-muted;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+}
+
+.catalog-counter {
+    text-align: right;
+    font-size: 0.85rem;
+    color: $color-text-muted;
+    border-top: 1px solid color-mix(in srgb, $color-text-muted, transparent 90%);
+    padding-top: 1rem;
+}
+
+.catalog-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 4rem 1rem;
+    color: $color-text-muted;
+
+    p {
+        margin-bottom: 1.5rem;
+        font-size: 1.1rem;
+    }
+}

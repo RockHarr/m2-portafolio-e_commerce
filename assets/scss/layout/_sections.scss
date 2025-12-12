@@ -1,33 +1,95 @@
 .hero {
   @include section-spacing;
+  position: relative;
+  overflow: hidden;
+
+  // Cyberpunk Fog & Neon Animation
+  background: linear-gradient(180deg, #050505 0%, #0a0a12 100%);
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba($color-primary, 0.1) 0%, transparent 60%),
+      radial-gradient(circle, rgba($color-secondary, 0.1) 0%, transparent 50%);
+    background-size: 50% 50%, 60% 60%;
+    animation: fogFlow 20s linear infinite;
+    z-index: 1; // Increased to be above background
+    filter: blur(30px);
+    opacity: 0.6;
+  }
+
+  &::after {
+    animation-direction: reverse;
+    animation-duration: 30s;
+    opacity: 0.4;
+    background: radial-gradient(circle, rgba($color-accent, 0.05) 0%, transparent 40%);
+  }
+
+  // Grid Overlay
+  .hero-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+      linear-gradient(rgba($color-primary, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba($color-primary, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    transform: perspective(500px) rotateX(60deg) translateY(-100px) scale(2);
+    animation: gridMove 10s linear infinite;
+    mask-image: linear-gradient(to bottom, transparent 0%, black 40%, black 80%, transparent 100%);
+    z-index: 0;
+    opacity: 0.3;
+  }
 
   &__content {
-    max-width: 640px;
+    max-width: 700px;
+    position: relative;
+    z-index: 2; // Ensure content is above animation
   }
 
   &__eyebrow {
-    font-size: 0.8rem;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
     text-transform: uppercase;
-    letter-spacing: 0.16em;
-    color: $color-primary-soft;
-    margin-bottom: 0.5rem;
+    letter-spacing: 0.2em;
+    color: $color-primary;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 5px rgba($color-primary, 0.5);
+    display: inline-block;
+    border-bottom: 2px solid $color-primary;
+    padding-bottom: 0.25rem;
   }
 
   &__title {
-    font-size: 2.1rem;
-    margin-bottom: 0.75rem;
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+
+    @media (max-width: 768px) {
+      font-size: 2rem;
+    }
   }
 
   &__subtitle {
     color: $color-text-muted;
-    max-width: 36rem;
-    margin-bottom: 1.5rem;
+    max-width: 40rem;
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+    border-left: 3px solid $color-secondary;
+    padding-left: 1rem;
   }
 
   &__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    gap: 1rem;
   }
 }
 
@@ -35,37 +97,90 @@
   @include section-spacing;
 
   &__header {
-    margin-bottom: 1.5rem;
+    margin-bottom: 2.5rem;
+    text-align: center;
+    position: relative;
+
+    &::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background-color: $color-primary;
+      margin: 1rem auto 0;
+      box-shadow: 0 0 10px $color-primary;
+    }
   }
 
   &__title {
-    font-size: 1.4rem;
+    font-size: 2rem;
+    color: $color-text-main;
   }
 
   &__subtitle {
     color: $color-text-muted;
-    font-size: 0.95rem;
+    font-size: 1rem;
+    max-width: 600px;
+    margin: 0 auto;
   }
 }
 
+.catalog-controls {
+  margin-bottom: 2rem;
+}
+
 .catalog-filters {
-  margin-bottom: 1.25rem;
   display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+  background: rgba($color-surface, 0.5);
+  padding: 1.5rem;
+  border-radius: $radius-md;
+  border: 1px solid rgba($color-primary, 0.2);
+  backdrop-filter: blur(5px);
+
+  .filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
 
   &__label {
-    font-size: 0.9rem;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: $color-primary;
   }
 
   &__select {
-    max-width: 240px;
-    padding: 0.45rem 0.7rem;
-    border-radius: $radius-md;
-    border: 1px solid rgba(148, 163, 184, 0.6);
-    background-color: $color-surface-soft;
+    min-width: 180px;
+    padding: 0.6rem 1rem;
+    border-radius: $radius-sm;
+    border: 1px solid rgba($color-primary, 0.3);
+    background-color: rgba(0, 0, 0, 0.6);
     color: $color-text-main;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover,
+    &:focus {
+      border-color: $color-primary;
+      box-shadow: 0 0 10px rgba($color-primary, 0.3);
+      outline: none;
+    }
   }
+}
+
+.catalog-counter {
+  text-align: center;
+  margin-top: 1rem;
+  color: $color-text-muted;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.9rem;
 }
 
 .steps {
@@ -74,21 +189,50 @@
   margin: 0;
   display: grid;
   gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
 
   &__item {
-    background-color: $color-surface;
-    border-radius: $radius-lg;
-    padding: 1rem 1.25rem;
-    box-shadow: $shadow-soft;
+    background: rgba($color-surface, 0.7);
+    border: 1px solid rgba($color-primary, 0.2);
+    border-radius: $radius-md;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+
+    &:hover {
+      border-color: $color-primary;
+      box-shadow: $shadow-glow;
+      transform: translateY(-5px);
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background-color: $color-secondary;
+    }
   }
 
   &__title {
-    font-size: 1.05rem;
-    margin-bottom: 0.4rem;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.2rem;
+    margin-bottom: 0.75rem;
+    color: $color-text-main;
   }
 
   &__description {
-    color: $color-text-muted;
-    font-size: 0.95rem;
+    font-size: 1rem;
+    line-height: 1.6;
   }
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
 }

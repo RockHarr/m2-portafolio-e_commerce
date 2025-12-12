@@ -1,17 +1,27 @@
+// TEMAS
+@import "themes/default";
+
+// ABSTRACTOS
 @import "abstracts/variables";
 @import "abstracts/mixins";
 @import "abstracts/tokens-animations";
 
+// BASE
 @import "base/reset";
 @import "base/typography";
 @import "base/base";
+@import "base/animations";
 
+// MAQUETACIÓN
 @import "layout/header";
 @import "layout/sections";
-@import "layout/grid"; // 👈 aquí
+@import "layout/grid";
 @import "layout/footer";
 
+// COMPONENTES
 @import "components/buttons";
 @import "components/cards";
 @import "components/forms";
-@import "components/feedback"; // cuando lo creemos
+@import "components/feedback";
+@import "components/filters";
+@import "components/toast";

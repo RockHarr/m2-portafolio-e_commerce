@@ -1,0 +1,53 @@
+// ============================================
+// Theme: Default (Dark)
+// ============================================
+
+:root {
+    // --------------------------------------------
+    // Paleta de Colores (Cyberpunk)
+    // --------------------------------------------
+
+    // Backgrounds & Surfaces
+    --color-bg: #050505;
+    --color-surface: #0a0a12;
+    --color-surface-soft: #12121a;
+
+    // Primary Brand Colors
+    --color-primary: #00f3ff; // Neon Cyan
+    --color-primary-soft: #00bcd4;
+
+    // Secondary / Accents
+    --color-secondary: #ff0099; // Neon Pink
+    --color-accent: #39ff14; // Neon Green
+
+    // Text Colors
+    --color-text-main: #e0f7fa;
+    --color-text-muted: #94a3b8;
+
+    // Feedback Colors
+    --color-danger: #ff2a6d;
+
+    // --------------------------------------------
+    // Sombras (Shadows & Glows)
+    // --------------------------------------------
+    --shadow-sm: 0 0 5px rgba(0, 243, 255, 0.2);
+    --shadow-md: 0 0 10px rgba(0, 243, 255, 0.3);
+    --shadow-soft: 0 0 20px rgba(0, 243, 255, 0.1);
+
+    // Glow uses primary color with opacity
+    --shadow-glow: 0 0 15px rgba(0, 243, 255, 0.6), 0 0 30px rgba(0, 243, 255, 0.3);
+    --shadow-glow-secondary: 0 0 15px rgba(255, 0, 153, 0.6), 0 0 30px rgba(255, 0, 153, 0.3);
+
+    // --------------------------------------------
+    // Bordes y Radios
+    // --------------------------------------------
+    --radius-sm: 2px;
+    --radius-md: 4px;
+    --radius-lg: 8px;
+    --radius-pill: 999px;
+
+    // --------------------------------------------
+    // Layout
+    // --------------------------------------------
+    --container-width: 1200px;
+}
