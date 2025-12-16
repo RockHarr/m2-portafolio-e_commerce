@@ -486,45 +486,7 @@
       padding-block: 2.5rem;
       position: relative;
       overflow: hidden;
-      background: linear-gradient(180deg, #050505 0%, #0a0a12 100%);
-    }
-
-    .hero::before,
-    .hero::after {
-      content: "";
-      position: absolute;
-      top: -50%;
-      left: -50%;
-      width: 200%;
-      height: 200%;
-      background: radial-gradient(circle, rgba(var(--color-primary), 0.1) 0%, transparent 60%), radial-gradient(circle, rgba(var(--color-secondary), 0.1) 0%, transparent 50%);
-      background-size: 50% 50%, 60% 60%;
-      animation: fogFlow 20s linear infinite;
-      z-index: 1;
-      filter: blur(30px);
-      opacity: 0.6;
-    }
-
-    .hero::after {
-      animation-direction: reverse;
-      animation-duration: 30s;
-      opacity: 0.4;
-      background: radial-gradient(circle, rgba(var(--color-accent), 0.05) 0%, transparent 40%);
-    }
-
-    .hero .hero-grid {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background-image: linear-gradient(rgba(var(--color-primary), 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--color-primary), 0.1) 1px, transparent 1px);
-      background-size: 50px 50px;
-      transform: perspective(500px) rotateX(60deg) translateY(-100px) scale(2);
-      animation: gridMove 10s linear infinite;
-      mask-image: linear-gradient(to bottom, transparent 0%, black 40%, black 80%, transparent 100%);
-      z-index: 0;
-      opacity: 0.3;
+      background-color: transparent;
     }
 
     .hero__content {
@@ -571,6 +533,17 @@
       display: flex;
       flex-wrap: wrap;
       gap: 1rem;
+    }
+
+    .hero__video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: translate(-50%, -50%);
+      z-index: -1;
     }
 
     .section {
@@ -668,8 +641,14 @@
       padding: 0;
       margin: 0;
       display: grid;
-      gap: 1rem;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 2rem;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 768px) {
+      .steps {
+        grid-template-columns: repeat(3, 1fr);
+      }
     }
 
     .steps__item {
@@ -983,11 +962,12 @@
       justify-content: space-between;
       align-items: center;
       margin-top: auto;
+      gap: 1.5rem;
     }
 
     .product-card__price {
       font-family: "Orbitron", sans-serif;
-      font-size: 1.2rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: var(--color-primary);
       margin: 0;
@@ -1061,6 +1041,20 @@
       color: var(--color-danger);
     }
   </style>
+  <style>
+    .hero {
+      background: none !important;
+    }
+
+    .hero::before,
+    .hero::after {
+      z-index: -1 !important;
+    }
+
+    .hero__video {
+      z-index: 0 !important;
+    }
+  </style>
 </head>
 
 <body>
@@ -1103,6 +1097,9 @@
   <main id="inicio">
     <!-- BANNER / HERO -->
     <section class="hero" aria-labelledby="hero-title" data-js="hero">
+      <video class="hero__video" autoplay muted loop>
+        <source src="assets/videos/Generación_de_Video_Cyberpunk.mp4" type="video/mp4">
+      </video>
       <div class="hero__content">
         <p class="hero__eyebrow">Proyecto portafolio · Módulo 2</p>
         <h1 class="hero__title" id="hero-title">
