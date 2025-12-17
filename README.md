@@ -191,9 +191,9 @@ Se podrá compilar de dos formas:
 ## 8. Estado inicial
 
 - [x] Definición de base (este brief)
-- [ ] Crear carpeta de arranque (index.html, assets/css/styles.css, assets/js/main.js)
-- [ ] Configurar Sass (carpetas + main.scss)
-- [ ] Implementar estructura HTML de la landing
-- [ ] Estilos base responsivos
-- [ ] Interacciones JS mínimas
-- [ ] Extras (búsqueda por voz, filtros, etc.)
+- [x] Crear carpeta de arranque (index.html, assets/css/styles.css, assets/js/main.js)
+- [x] Configurar Sass (carpetas + main.scss)
+- [x] Implementar estructura HTML de la landing
+- [x] Estilos base responsivos
+- [x] Interacciones JS mínimas
+- [x] Extras (búsqueda por voz, filtros, etc.)
