@@ -964,7 +964,7 @@ img {
   border-top: 1px solid rgba(var(--color-text-muted), 0.2);
 }
 
-. {
+.product-card__price {
   font-family: "Orbitron", sans-serif;
   font-size: 1rem;
   font-weight: 700;
